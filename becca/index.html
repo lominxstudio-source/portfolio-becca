@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEAH — Editorial Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-paper: #F7F6F3;
+      --text-main: #0E0E0E;
+      --text-muted: #555555;
+      --text-subtle: #888888;
+      --border-line: #1A1A1A;
+      --border-light: #E2E0DA;
+      --max-width: 1380px;
+      --font-masthead: 'Bodoni Moda', Georgia, serif;
+      --font-editorial: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* =========================================
+       0. 刊物頂端報頭條（Vogue 專題刊頭感）
+    ========================================= */
+    .magazine-dateline {
+      border-bottom: 1px solid var(--border-line);
+      padding: 0.65rem clamp(1.5rem, 4vw, 3rem);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--bg-page);
+    }
+
+    .masthead-center {
+      font-family: var(--font-masthead);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: var(--text-main);
+    }
+
+    /* =========================================
+       1. 雜誌雙欄主視覺（左側大刊標題 + Experience / 右側封面照）
+    ========================================= */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      min-height: 84vh;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3.5rem clamp(1.75rem, 5.5vw, 5rem) 3.5rem;
+      border-right: 1px solid var(--border-line);
+      background-color: var(--bg-page);
+    }
+
+    .issue-kicker {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .issue-kicker::after {
+      content: "";
+      flex: 0 0 36px;
+      height: 1px;
+      background-color: var(--border-line);
+    }
+
+    .hero-title {
+      font-family: var(--font-masthead);
+      font-size: clamp(3.4rem, 6.2vw, 5.6rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-deck {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+      font-style: italic;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 1.1rem;
+      max-width: 520px;
+    }
+
+    .hero-bio {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 500px;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-bio-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 32px 0;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--text-muted);
+    }
+
+    /* Experience 區塊 */
+    .experience-block {
+      max-width: 520px;
+      border-top: 1px solid var(--border-line);
+      padding-top: 1.5rem;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 1.15rem;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      gap: 1rem;
+      font-size: 0.9rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .exp-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .exp-year {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding-top: 0.12rem;
+    }
+
+    .exp-role {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .exp-company {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 300;
+    }
+
+    /* 右側雜誌封面照 */
+    .hero-right {
+      position: relative;
+      background-color: var(--bg-paper);
+      overflow: hidden;
+      min-height: 460px;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-right:hover img {
+      transform: scale(1.03);
+    }
+
+    .cover-credit {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 2;
+      color: #FFFFFF;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .cover-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      background: rgba(14, 14, 14, 0.72);
+      padding: 0.35rem 0.7rem;
+    }
+
+    .cover-note {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1.05rem;
+      background: rgba(14, 14, 14, 0.65);
+      padding: 0.25rem 0.65rem;
+    }
+
+    /* =========================================
+       2. 雜誌分頁導覽列（同頁切換按鈕 + 底部橫線）
+    ========================================= */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 4vw, 3rem);
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-masthead);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 2.5rem;
+      height: 100%;
+    }
+
+    .nav-tab-btn {
+      position: relative;
+      background: none;
+      border: none;
+      height: 100%;
+      padding: 0 0.15rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-tab-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--text-main);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-tab-btn:hover {
+      color: var(--text-main);
+    }
+
+    .nav-tab-btn.is-active {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .nav-tab-btn.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* =========================================
+       3. 雜誌專題作品網格
+    ========================================= */
+    .gallery-section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 4.25rem clamp(1.5rem, 4vw, 3rem) 6rem;
+      min-height: 60vh;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .gallery-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .gallery-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .gallery-title {
+      font-family: var(--font-masthead);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--text-main);
+    }
+
+    .gallery-count {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem 2.25rem;
+      animation: panelFadeIn 0.32s ease;
+    }
+
+    /* 桌機版 Banner 改為 4 欄與正方形 1:1 縮圖 */
+    @media (min-width: 1025px) {
+      .works-grid[data-active-category="banner"] {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2.5rem 1.75rem;
+      }
+    }
+
+    .works-grid[data-active-category="banner"] .work-thumb-wrap {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Web Design 與 Landing Page 縮圖皆從最頂端開始顯示 */
+    .works-grid[data-active-category="web-design"] .work-thumb-wrap img,
+    .works-grid[data-active-category="landing-page"] .work-thumb-wrap img {
+      object-position: top;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .work-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .work-card:hover .work-thumb-wrap {
+      border-color: var(--border-line);
+    }
+
+    .work-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .work-card:hover .work-thumb-wrap img {
+      transform: scale(1.035);
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .works-grid[data-active-category="banner"] .work-meta {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .work-title {
+      font-family: var(--font-editorial);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .work-year {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .work-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    /* =========================================
+       4. About & Colophon Footer
+    ========================================= */
+    .about-footer {
+      border-top: 1px solid var(--border-line);
+      background-color: var(--bg-paper);
+      padding: 4rem clamp(1.5rem, 4vw, 3rem) 2.75rem;
+    }
+
+    .about-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .about-heading {
+      font-family: var(--font-masthead);
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      font-weight: 300;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      align-items: flex-start;
+    }
+
+    .contact-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 2px;
+      transition: opacity 0.2s ease;
+    }
+
+    .contact-links a:hover {
+      opacity: 0.6;
+    }
+
+    .footer-bottom {
+      max-width: var(--max-width);
+      margin: 1.75rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .copyright {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .legal-note {
+      font-size: 0.74rem;
+      line-height: 1.65;
+      color: var(--text-subtle);
+      max-width: 780px;
+    }
+
+    /* =========================================
+       5. 雜誌預覽燈箱 (Popup：Title 下方即顯示 detail)
+    ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 14, 14, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-page);
+      max-width: 880px;
+      width: 100%;
+      max-height: 88vh;
+      border: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeUp 0.24s ease;
+    }
+
+    .modal-box.is-banner-mode {
+      max-width: 600px;
+      max-height: 92vh;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.4rem 0;
+      background: var(--bg-page);
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-family: var(--font-editorial);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      padding: 0.2rem 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-close:hover {
+      opacity: 0.55;
+    }
+
+    /* Title 下方的介紹與連結列 */
+    .modal-intro-bar {
+      padding: 0.9rem 1.4rem 1rem;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-line);
+      flex-shrink: 0;
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .modal-desc.has-link {
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-link {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 2px;
+    }
+
+    .modal-scroll-area {
+      overflow-y: auto;
+      flex: 1 1 auto;
+      background-color: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Banner 在 Popup 內完整呈現於可視範圍，不用下滑即可看整張 */
+    .modal-box.is-banner-mode .modal-scroll-area {
+      overflow-y: visible;
+      flex: 0 1 auto;
+      align-items: center;
+      padding: 1.25rem 1.4rem 1.4rem;
+      background-color: var(--bg-page);
+    }
+
+    .modal-box.is-banner-mode .modal-img {
+      width: auto;
+      max-width: 100%;
+      max-height: min(52vh, 420px);
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border: 1px solid var(--border-light);
+    }
+
+    /* =========================================
+       RWD 響應式斷點
+    ========================================= */
+    @media (max-width: 1024px) {
+      .magazine-dateline {
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+      }
+
+      .hero-split {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-left {
+        border-right: none;
+      }
+
+      .hero-right {
+        height: 380px;
+        min-height: auto;
+        order: -1;
+        border-bottom: 1px solid var(--border-line);
+      }
+
+      .works-grid,
+      .works-grid[data-active-category="banner"] {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.25rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .magazine-dateline span:first-child,
+      .magazine-dateline span:last-child {
+        display: none;
+      }
+
+      .magazine-dateline {
+        justify-content: center;
+      }
+
+      .hero-left {
+        padding: 2.5rem 1.5rem 3rem;
+      }
+
+      .nav-tabs {
+        gap: 1.2rem;
+      }
+
+      .nav-tab-btn {
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+      }
+
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+
+      .works-grid,
+      .works-grid[data-active-category="banner"] {
+        grid-template-columns: 1fr;
+      }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .modal-box,
+      .modal-box.is-banner-mode {
+        max-height: 92vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 0. 刊物頂端報頭條 -->
+  <div class="magazine-dateline">
+    <span>DIGITAL &amp; EDITORIAL ARCHIVE</span>
+    <span class="masthead-center">LEAH</span>
+    <span>VOL. 2026 — SELECTED WORKS</span>
+  </div>
+
+  <!-- 1. 雜誌雙欄主視覺：左側大刊標題 + Experience / 右側封面照 -->
+  <header class="hero-split" id="top">
+    <div class="hero-left">
+      <div class="hero-intro">
+        <p class="issue-kicker">The Portfolio Issue</p>
+        <h1 class="hero-title">I’m <em>Leah</em>.</h1>
+        <p class="hero-deck">
+          Crafting refined digital spaces where editorial poise meets structured product clarity.
+        </p>
+        <ul class="hero-bio-list">
+          <li>✔ 具備品牌、電商、網頁與數位設計經驗</li>
+          <li>✔ 擁有跨部門溝通與團隊協作能力</li>
+          <li>✔ 持續進化，讓設計結合AI與商業思維</li>
+        </ul>
+      </div>
+
+      <section class="experience-block" aria-label="Experience">
+        <h2 class="section-label">Experience</h2>
+        <ul class="exp-list">
+          <li class="exp-item">
+            <span class="exp-year">2022 — 2026</span>
+            <div>
+              <div class="exp-role">Web &amp; UI Designer</div>
+              <div class="exp-company">國際品牌／網頁與電商設計｜Photoshop / Illustrator / Figma / HTML5 / CSS3 / RWD</div>
+            </div>
+          </li>
+          <li class="exp-item">
+            <span class="exp-year">2021 — 2021</span>
+            <div>
+              <div class="exp-role">Web &amp; UI Designer</div>
+              <div class="exp-company">UI／網頁設計｜Photoshop / Illustrator / Sketch</div>
+            </div>
+          </li>
+          <li class="exp-item">
+            <span class="exp-year">2019 — 2021</span>
+            <div>
+              <div class="exp-role">Visual Designer</div>
+              <div class="exp-company">電商行銷／一頁式活動頁企劃｜Photoshop / Illustrator / Premiere</div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="hero-right">
+      <img src="./images/kv.jpg" alt="Magazine editorial cover visual" />
+    </div>
+  </header>
+
+  <!-- 2. 導覽列（同頁切換按鈕 + 目前所在頁底部橫線） -->
+  <nav class="site-nav" aria-label="Category Navigation">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">LEAH</a>
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab-btn is-active" role="tab" aria-selected="true" data-category="web-design">Web Design</button>
+        <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-category="landing-page">Landing Page</button>
+        <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-category="banner">Banner</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3. 雜誌專題作品卡片網格 -->
+  <main class="gallery-section" id="works">
+    <div class="gallery-header">
+      <div class="gallery-title-wrap">
+        <span class="gallery-kicker" id="galleryKicker">FEATURED SECTION</span>
+        <h2 class="gallery-title" id="galleryTitle">Web Design</h2>
+      </div>
+      <span class="gallery-count" id="galleryCount">06 PROJECTS</span>
+    </div>
+
+    <div class="works-grid" id="worksGrid" data-active-category="web-design">
+      <!-- 作品卡片依目前分頁動態渲染 -->
+    </div>
+  </main>
+
+  <!-- 4. About & Colophon Footer -->
+  <footer class="about-footer" id="about">
+    <div class="about-inner">
+      <div id="contact">
+        <h2 class="about-heading">Contact</h2>
+        <div class="contact-links">
+          <a href="mailto:hello@example.com">hello@example.com</a>
+          <a href="#top">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">© 2026 LEAH. ALL RIGHTS RESERVED.</p>
+      <p class="legal-note">
+        本站作品多為任職期間或合作專案之共同創作，智慧財產權依各專案合約歸屬認定；僅作個人作品集與工作歷程存檔，不作商業販售或營利用途。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 5. 雜誌預覽燈箱 (Popup：Title 下方即顯示 detail + X 關閉 + 長頁滾動 / Banner 一眼看整張) -->
+  <div class="modal-backdrop" id="workModal" aria-hidden="true">
+    <div class="modal-box" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <button type="button" class="modal-close" id="modalClose" aria-label="關閉視窗">X</button>
+      </div>
+
+      <div class="modal-intro-bar">
+        <p class="modal-desc" id="modalDesc"></p>
+        <a href="#" class="modal-link" id="modalLink" target="_blank" rel="noopener">VIEW PROJECT ↗</a>
+      </div>
+
+      <div class="modal-scroll-area" id="modalScrollArea">
+        <img src="" alt="" class="modal-img" id="modalImg" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const categoryMeta = {
+      "web-design": {
+        kicker: "WEBSITES & UI",
+        title: "Web Design"
+      },
+      "landing-page": {
+        kicker: "PROMO & EVENT PAGES",
+        title: "Landing Page"
+      },
+      "banner": {
+        kicker: "SOCIAL & AD VISUALS",
+        title: "Banner"
+      }
+    };
+
+    const projects = [
+      // =========================================
+      // Web Design (3 欄 / 16:10 / 縮圖從最上方開始)
+      // =========================================
+      {
+        category: "web-design",
+        title: "易約會｜品牌官網",
+        year: "2025",
+        summary: "負責項目：視覺設計。",
+        detail: "以薄荷綠與暖橘雙色切割主視覺，搭配柔和圓角卡片與左右交錯排版營造親切感。分段呈現品牌理念、服務特色、真實見證與配對流程，讓瀏覽者能循序理解服務價值並自然引導行動。",
+        image: "./images/web-01-cover.jpg",
+        modalImage: "./images/web-01.jpg",
+        url: ""
+      },
+      {
+        category: "web-design",
+        title: "SJ eCLASS｜影音學習平台",
+        year: "2021",
+        summary: "負責項目：視覺設計/靜態頁面切版。",
+        detail: "延續品牌Logo系統的紫色調與留白營造現代數位感，完整呈現從桌機到行動版的響應式介面規劃。透過搜尋列、標籤篩選、動態卡片與客製插畫建立清晰資訊層級，並收錄色彩與元件規範，展現系統化UI設計能力。",
+        image: "./images/web-02-cover.jpg",
+        modalImage: "./images/web-02.jpg",
+        url: "https://www.sjeclass.com.tw"
+      },
+      {
+        category: "web-design",
+        title: "教育099｜全台學校機構搜尋平台",
+        year: "2021",
+        summary: "負責項目：視覺設計。",
+        detail: "以清爽青綠與柔和淺色系呼應教育與陪伴主題，整合色票、字體、表單元件與桌機/手機版版面。透過條件搜尋、機構卡片與教學亮點分區，協助家長快速比對資訊，兼顧視覺親和力與實用操作體驗。",
+        image: "./images/web-03-cover.jpg",
+        modalImage: "./images/web-03.jpg",
+        url: ""
+      },
+      {
+        category: "web-design",
+        title: "深緣及水｜品牌官網",
+        year: "2021",
+        summary: "負責項目：視覺設計。",
+        detail: "以深藍搭配溫潤金調烘托在地文化與製餅底蘊，完整收錄專案總覽、設計規範、桌機版面與手機版響應式呈現。透過直書引言、產地影像與商品分區營造沉穩敘事節奏，展現品牌調性與跨裝置整合能力。",
+        image: "./images/web-04-cover.jpg",
+        modalImage: "./images/web-04.jpg",
+        url: ""
+      },
+      {
+        category: "web-design",
+        title: "皮爾斯威士忌｜品牌官網",
+        year: "2021",
+        summary: "負責項目：視覺設計。",
+        detail: "以深黑底色搭配古典金框與酒瓶光影，營造沉穩尊榮的烈酒工藝氛圍。透過分段敘事拆解釀造細節、風味特色與酒款系列，搭配清楚的視覺焦點與警語規範，完整傳遞品牌底蘊與高級質感。",
+        image: "./images/web-05-cover.jpg",
+        modalImage: "./images/web-05.jpg",
+        url: ""
+      },
+      {
+        category: "web-design",
+        title: "伊甸基金會｜品牌官網",
+        year: "2021",
+        summary: "負責項目：視覺設計。",
+        detail: "以溫暖橘黃與柔和米白為主調，搭配插畫與真實服務紀實照片傳遞關懷溫度。運用圓形徽章與時間軸串聯1982年至今的歷程與服務項目，讓瀏覽者在清晰閱讀中感受機構使命與歷史脈絡。",
+        image: "./images/web-06-cover.jpg",
+        modalImage: "./images/web-06.jpg",
+        url: ""
+      },
+
+      // =========================================
+      // Landing Page (3 欄 / 16:10 縮圖從最上方開始 / Popup 可滾動)
+      // =========================================
+      {
+        category: "landing-page",
+        title: "亞曼尼｜美妝產品頁",
+        year: "2025",
+        summary: "負責項目：視覺設計/切版(HTML/CSS/JS)。",
+        detail: "以品牌經典紅延伸高級彩妝氣場，透過清晰的視覺動線串聯色號與產品亮點，提升品牌記憶與互動感。",
+        image: "./images/lp-01-cover.jpg",
+        modalImage: "./images/lp-01.jpg",
+        url: ""
+      },
+      {
+        category: "landing-page",
+        title: "亞曼尼｜頂級保養產品頁",
+        year: "2025",
+        summary: "負責項目：視覺設計/切版(HTML/CSS/JS)。",
+        detail: "以尊爵黑結合流線綠光凸顯科技保養質感，透過視覺化數據與立體拉提呈現精準傳遞產品價值。",
+        image: "./images/lp-02-cover.jpg",
+        modalImage: "./images/lp-02.jpg",
+        url: "https://www.giorgioarmanibeauty.com.tw/product/ww-01012-arm.html"
+      },
+      {
+        category: "landing-page",
+        title: "SABON｜618檔期活動頁",
+        year: "2025",
+        summary: "負責項目：視覺設計/切版(HTML/CSS)。",
+        detail: "延續古典花卉與柔和金調，將檔期優惠、明星組合與洗沐系列分層呈現，搭配一致行動按鈕優化轉換。",
+        image: "./images/lp-03-cover.jpg",
+        modalImage: "./images/lp-03.jpg",
+        url: ""
+      },
+      {
+        category: "landing-page",
+        title: "TAKAMI｜日系保養產品頁",
+        year: "2025",
+        summary: "負責項目：視覺設計/切版(HTML/CSS/JS)。",
+        detail: "以清透水藍與留白營造純淨保養感，透過成分數據、質地特寫與系列對照，建立清晰專業的產品瀏覽動線。",
+        image: "./images/lp-04-cover.jpg",
+        modalImage: "./images/lp-04.jpg",
+        url: "https://www.takami-labo.com.tw/APAC-100342-TAK.html?srsltid=AY6E960ClzD6gYWJO-ug74gfOitzlDQqgHHi6S2438JTIDS6DSDlVTVE"
+      },
+      {
+        category: "landing-page",
+        title: "克蘭詩｜母親節活動頁",
+        year: "2024",
+        summary: "負責項目：視覺設計/切圖。",
+        detail: "採多色塊分區與強勢促銷標示整合多組明星商品與優惠清單，協助瀏覽者快速掌握檔期重點與入手組合。",
+        image: "./images/lp-05-cover.jpg",
+        modalImage: "./images/lp-05.jpg",
+        url: ""
+      },
+      {
+        category: "landing-page",
+        title: "惠氏媽咪｜母親節活動頁",
+        year: "2024",
+        summary: "負責項目：視覺設計/切圖。",
+        detail: "以柔和粉紅與禮盒視覺呼應母親節氛圍，清楚分層呈現多盒贈禮方案與孕哺營養成分亮點，引導安心選購。",
+        image: "./images/lp-06.jpg",
+        url: ""
+      },
+      {
+        category: "landing-page",
+        title: "肌膚之鑰｜雙11活動頁",
+        year: "2023",
+        summary: "負責項目：視覺設計/切圖。",
+        detail: "以深紫與金線營造高奢靜謐氛圍，透過分區組合與滿額贈禮導覽，讓瀏覽者輕鬆掌握檔期優惠與明星商品。",
+        image: "./images/lp-07-cover.jpg",
+        modalImage: "./images/lp-07.jpg",
+        url: ""
+      },
+      {
+        category: "landing-page",
+        title: "蘭蔻｜感謝祭活動頁",
+        year: "2022",
+        summary: "負責項目：視覺設計/切圖。",
+        detail: "以柔粉與花瓣視覺呼應寵粉主題，分層呈現新客禮遇、滿額贈與明星體驗組，動線清晰易於選購。",
+        image: "./images/lp-08-cover.jpg",
+        modalImage: "./images/lp-08.jpg",
+        url: ""
+      },
+      {
+        category: "landing-page",
+        title: "電商品牌｜產品銷售活動頁",
+        year: "2019",
+        summary: "負責項目：商品企劃/文案發想/視覺設計/切圖。",
+        detail: "以清爽淺灰與重點標示拆解產品特色與使用情境，搭配對比圖與社群回饋，強化商品說服力。",
+        image: "./images/lp-09-cover.jpg",
+        modalImage: "./images/lp-09.jpg",
+        url: ""
+      },
+
+      // =========================================
+      // Banner（桌機 4 欄 / 正方形 1:1 / 卡片僅顯示大標與年份）
+      // =========================================
+      {
+        category: "banner",
+        title: "蘭蔻｜活動視覺 Banner",
+        year: "2026",
+        detail: "以產品主色延伸整體視覺氛圍，透過產品聚焦與層級規劃強化活動訊息傳達。",
+        image: "./images/banner-01.jpg"
+      },
+      {
+        category: "banner",
+        title: "克寧｜檔期視覺 Banner",
+        year: "2026",
+        detail: "以柔和配色與乾淨編排，建立安心、溫和的母嬰品牌形象。",
+        image: "./images/banner-02.jpg"
+      },
+      {
+        category: "banner",
+        title: "惠氏 S-26｜檔期視覺 Banner",
+        year: "2024",
+        detail: "透過色塊分區與高對比價格字級，精準聚焦多組罐數與贈品方案，引導快速下單。",
+        image: "./images/banner-03.jpg"
+      },
+      {
+        category: "banner",
+        title: "惠氏 S-26｜活動視覺 Banner",
+        year: "2023",
+        detail: "運用金色系結合聖誕節慶元素營造溫暖質感，透過主體聚焦與留白提升可讀性。",
+        image: "./images/banner-04.jpg"
+      },
+      {
+        category: "banner",
+        title: "蘭蔻｜檔期視覺 Banner",
+        year: "2023",
+        detail: "以年節正紅搭配金框結構整合限時滿額與底妝組合，營造濃厚開運買氣。",
+        image: "./images/banner-05.jpg"
+      },
+      {
+        category: "banner",
+        title: "蘭蔻｜檔期視覺 Banner",
+        year: "2023",
+        detail: "運用粉嫩手帳日曆結構呈現每日加碼好禮，清楚傳達浪漫甜美的優惠節奏。",
+        image: "./images/banner-06.jpg"
+      },
+      {
+        category: "banner",
+        title: "肌膚之鑰｜檔期視覺 Banner",
+        year: "2023",
+        detail: "以深邃星空與細緻金色框線烘托禮盒奢華質感，分區凸顯三波段加碼優惠。",
+        image: "./images/banner-07.jpg"
+      },
+      {
+        category: "banner",
+        title: "惠氏 S-26｜檔期視覺 Banner",
+        year: "2022",
+        detail: "結合華麗舞台燈光與立體金屬大字，強化雙品牌聯手促銷的年度盛典氣勢。",
+        image: "./images/banner-08.jpg"
+      },
+      {
+        category: "banner",
+        title: "惠氏媽咪｜檔期視覺 Banner",
+        year: "2022",
+        detail: "依檔期主題調整色彩與元素配置，強化畫面張力與視覺記憶點。",
+        image: "./images/banner-09.jpg"
+      },
+      {
+        category: "banner",
+        title: "永豐銀行｜活動視覺 Banner",
+        year: "2021",
+        detail: "以穩重清晰的視覺層級呈現金融活動重點，兼顧品牌專業感與資訊辨識度。",
+        image: "./images/banner-10.jpg"
+      },
+      {
+        category: "banner",
+        title: "電商品牌｜活動視覺 Banner",
+        year: "2019",
+        detail: "透過拼貼分格呈現美容儀與潔顏品亮點，粉嫩色調呼應日常保養氛圍。",
+        image: "./images/banner-11.jpg"
+      },
+      {
+        category: "banner",
+        title: "電商品牌｜活動視覺 Banner",
+        year: "2019",
+        detail: "以灰藍與白色系搭配分格圖文，清晰呈現折疊家電的輕巧與收納優勢。",
+        image: "./images/banner-12.jpg"
+      }
+    ];
+
+    const worksGrid = document.getElementById("worksGrid");
+    const galleryKicker = document.getElementById("galleryKicker");
+    const galleryTitle = document.getElementById("galleryTitle");
+    const galleryCount = document.getElementById("galleryCount");
+    const tabButtons = document.querySelectorAll(".nav-tab-btn");
+
+    const modal = document.getElementById("workModal");
+    const modalBox = document.getElementById("modalBox");
+    const modalScrollArea = document.getElementById("modalScrollArea");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalLink = document.getElementById("modalLink");
+    const modalClose = document.getElementById("modalClose");
+
+    const STORAGE_KEY = "leah_active_category";
+    const VALID_CATEGORIES = Object.keys(categoryMeta);
+
+    let lastFocusedElement = null;
+
+    function renderCategory(category) {
+      // 依年份由新到舊排序（同年份保留原順序）
+      const filtered = projects
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => item.category === category)
+        .sort((a, b) => {
+          const yearDiff = Number(b.item.year) - Number(a.item.year);
+          return yearDiff !== 0 ? yearDiff : a.index - b.index;
+        })
+        .map(({ item }) => item);
+
+      const meta = categoryMeta[category] || { kicker: "SECTION", title: category };
+
+      worksGrid.setAttribute("data-active-category", category);
+      galleryKicker.textContent = meta.kicker;
+      galleryTitle.textContent = meta.title;
+      galleryCount.textContent = `${String(filtered.length).padStart(2, "0")} PROJECTS`;
+
+      worksGrid.style.animation = "none";
+      void worksGrid.offsetWidth;
+      worksGrid.style.animation = "";
+
+      worksGrid.innerHTML = "";
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "work-card";
+
+        // Banner 僅顯示大標與年份，不顯示 summary 與 detail
+        const metaHtml =
+          category === "banner"
+            ? `
+              <div class="work-meta">
+                <h3 class="work-title">${item.title}</h3>
+                <span class="work-year">${item.year}</span>
+              </div>
+            `
+            : `
+              <div class="work-meta">
+                <h3 class="work-title">${item.title}</h3>
+                <span class="work-year">${item.year}</span>
+              </div>
+              <p class="work-desc">${item.summary || ""}</p>
+            `;
+
+        card.innerHTML = `
+          <div class="work-thumb-wrap">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+          </div>
+          ${metaHtml}
+        `;
+
+        card.addEventListener("click", () => {
+          lastFocusedElement = card;
+
+          const popupSrc =
+            item.modalImage && item.modalImage.trim() !== ""
+              ? item.modalImage.trim()
+              : item.image;
+
+          modalImg.src = "";
+          modalImg.src = popupSrc;
+          modalImg.alt = item.title;
+          modalTitle.textContent = `${item.title} (${item.year})`;
+          modalDesc.textContent = item.detail || "";
+
+          const hasValidUrl =
+            item.url && item.url.trim() !== "" && item.url.trim() !== "#";
+          if (hasValidUrl) {
+            modalLink.href = item.url.trim();
+            modalLink.style.display = "inline-block";
+            modalDesc.classList.add("has-link");
+          } else {
+            modalLink.removeAttribute("href");
+            modalLink.style.display = "none";
+            modalDesc.classList.remove("has-link");
+          }
+
+          modalBox.classList.toggle("is-banner-mode", item.category === "banner");
+          modal.classList.add("is-open");
+          document.body.classList.add("modal-open");
+          modal.setAttribute("aria-hidden", "false");
+
+          // 每次開啟一律從最上方開始
+          modalScrollArea.scrollTop = 0;
+          requestAnimationFrame(() => {
+            modalScrollArea.scrollTop = 0;
+          });
+        });
+
+        worksGrid.appendChild(card);
+      });
+    }
+
+    function getInitialCategory() {
+      // 1. 優先看網址 ?tab=banner
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get("tab");
+      if (fromQuery && VALID_CATEGORIES.includes(fromQuery)) {
+        return fromQuery;
+      }
+
+      // 2. 其次看網址 #banner
+      const fromHash = window.location.hash.replace(/^#/, "");
+      if (fromHash && VALID_CATEGORIES.includes(fromHash)) {
+        return fromHash;
+      }
+
+      // 3. 再看本次瀏覽階段記住的分頁（按重新整理會保留）
+      const fromStorage = sessionStorage.getItem(STORAGE_KEY);
+      if (fromStorage && VALID_CATEGORIES.includes(fromStorage)) {
+        return fromStorage;
+      }
+
+      // 4. 都沒有才預設為 web-design
+      return "web-design";
+    }
+
+    function setActiveTab(targetCategory, { updateUrl = true } = {}) {
+      const validCategory = VALID_CATEGORIES.includes(targetCategory)
+        ? targetCategory
+        : "web-design";
+
+      tabButtons.forEach((b) => {
+        const active = b.dataset.category === validCategory;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      sessionStorage.setItem(STORAGE_KEY, validCategory);
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("tab", validCategory);
+        window.history.replaceState({}, "", url);
+      }
+
+      renderCategory(validCategory);
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActiveTab(btn.dataset.category, { updateUrl: true });
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashCat = window.location.hash.replace(/^#/, "");
+      if (VALID_CATEGORIES.includes(hashCat)) {
+        setActiveTab(hashCat, { updateUrl: false });
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      setActiveTab(getInitialCategory(), { updateUrl: false });
+    });
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modalBox.classList.remove("is-banner-mode");
+      document.body.classList.remove("modal-open");
+      modal.setAttribute("aria-hidden", "true");
+      modalScrollArea.scrollTop = 0;
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+    });
+
+    setActiveTab(getInitialCategory(), { updateUrl: false });
+  </script>
+</body>
+</html>
